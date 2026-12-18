@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Applicationforgenkinspublish")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+09195135817ff6d32db979575b438a34ddfc5ebf")]
 [assembly: System.Reflection.AssemblyProductAttribute("Applicationforgenkinspublish")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Applicationforgenkinspublish")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
