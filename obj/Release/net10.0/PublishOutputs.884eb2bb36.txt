@@ -1,0 +1,7 @@
+D:\PracticefolderforMVC\Applicationforgenkinspublish\Applicationforgenkinspublish\obj\Release\net10.0\PubTmp\Out\Applicationforgenkinspublish.exe
+D:\PracticefolderforMVC\Applicationforgenkinspublish\Applicationforgenkinspublish\obj\Release\net10.0\PubTmp\Out\appsettings.Development.json
+D:\PracticefolderforMVC\Applicationforgenkinspublish\Applicationforgenkinspublish\obj\Release\net10.0\PubTmp\Out\appsettings.json
+D:\PracticefolderforMVC\Applicationforgenkinspublish\Applicationforgenkinspublish\obj\Release\net10.0\PubTmp\Out\Applicationforgenkinspublish.dll
+D:\PracticefolderforMVC\Applicationforgenkinspublish\Applicationforgenkinspublish\obj\Release\net10.0\PubTmp\Out\Applicationforgenkinspublish.deps.json
+D:\PracticefolderforMVC\Applicationforgenkinspublish\Applicationforgenkinspublish\obj\Release\net10.0\PubTmp\Out\Applicationforgenkinspublish.runtimeconfig.json
+D:\PracticefolderforMVC\Applicationforgenkinspublish\Applicationforgenkinspublish\obj\Release\net10.0\PubTmp\Out\Applicationforgenkinspublish.pdb
