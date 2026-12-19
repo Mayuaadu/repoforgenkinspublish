@@ -1,7 +1,8 @@
 pipeline {
     agent any
     environment {
-        DOTNET_CLI_Home ="C:\\Program Files\\dotnet"
+        DOTNET_CLI_HOME = 'C:\\Jenkins\\dotnet-home'
+
     }
     stages{
         stage("Checkout") {
@@ -29,14 +30,14 @@ pipeline {
 
         }
         stage("Publish") {
-            step{
+            steps{
                 bat "dotnet publish --no-restore --configuration .\\publish"
             }
         }
     }
-        post {
-            success{
-                echo "build,test and publish stages successfully"
+    post {
+        success {
+            echo "build,test and publish stages successfully"
             }
         }
     }
