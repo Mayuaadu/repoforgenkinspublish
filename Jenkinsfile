@@ -1,12 +1,12 @@
 pipeline {
     agent any
     environment {
-        DOTNET_CLI_Home="C:\\Program Files\\dotnet"
+        DOTNET_CLI_Home ="C:\\Program Files\\dotnet"
     }
     stages{
         stage("Checkout") {
             steps {
-                Checkout scm
+               checkout scm
             }
 
         }
