@@ -32,7 +32,7 @@ pipeline {
             step{
                 bat "dotnet publish --no-restore --configuration .\\publish"
             }
-        },
+        }
         post {
             success{
                 echo "build,test and publish stages successfully"
