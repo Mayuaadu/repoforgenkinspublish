@@ -37,13 +37,12 @@ pipeline {
         stage("Deployment") {
             steps {
                 bat '''
-                    if exist "C:\\inetpub\\wwwroot\\PublishdotnetAppln" rmdir /q /s "C:\\inetpub\\wwwroot\\PublishdotnetAppln"
-                    mkdir "C:\\inetpub\\wwwroot\\PublishdotnetAppln"
-                '''
-                bat "C:\\Windows\\System32\\xcopy.exe /E /Y /I publish\\* C:\\inetpub\\wwwroot\\PublishdotnetAppln"
+                   if not exist "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish" mkdir "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish"
+                   xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish\\"
+                   '''
             }
-          
         }
+
     }
     post {
         success {
