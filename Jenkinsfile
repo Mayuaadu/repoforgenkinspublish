@@ -31,20 +31,32 @@ pipeline {
         }
         stage("Publish") {
             steps{
-                bat "dotnet build --configuration Release --no-restore"
+                bat '''
+                dotnet publish --no-restore --configuration Release -o publish
+                echo Checking published files...
+                
+                dir publish
+                echo Listing all published files...
+                dir /s /b publish
+                '''
             }
         }
         stage("Deployment") {
             steps {
                 bat '''
-                   if not exist "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish" mkdir "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish"
+                if not exist "publish\\web.config" (
+                echo ERROR: Publish output is missing!
+                exit /b 1
+            )
 
-                    xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish\\"
+            if not exist "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish" mkdir "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish"
 
-                    if errorlevel 1 exit /b 1
-                   '''
-            }
+            xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish\\"
+
+            if errorlevel 1 exit /b 1
+        '''
         }
+    }
 
     }
     post {
