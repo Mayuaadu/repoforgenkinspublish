@@ -31,14 +31,17 @@ pipeline {
         }
         stage("Publish") {
             steps{
-                bat "dotnet publish --no-restore --configuration .\\publish"
+                bat "dotnet build --configuration Release --no-restore"
             }
         }
         stage("Deployment") {
             steps {
                 bat '''
                    if not exist "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish" mkdir "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish"
-                   xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish\\"
+
+                    xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\PublishdotnetAppln\\publish\\"
+
+                    if errorlevel 1 exit /b 1
                    '''
             }
         }
