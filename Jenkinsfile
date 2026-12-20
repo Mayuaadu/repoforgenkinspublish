@@ -35,11 +35,14 @@ pipeline {
             }
         }
         stage("Deployment") {
-            bat "
+            steps {
+                bat '''
                     if exist "C:\\inetpub\\wwwroot\\PublishdotnetAppln" rmdir /q /s "C:\\inetpub\\wwwroot\\PublishdotnetAppln"
                     mkdir "C:\\inetpub\\wwwroot\\PublishdotnetAppln"
-                "
-            bat "C:\\Windows\\System32\\xcopy.exe /E /Y /I publish\\* C:\\inetpub\\wwwroot\\PublishdotnetAppln"
+                '''
+                bat "C:\\Windows\\System32\\xcopy.exe /E /Y /I publish\\* C:\\inetpub\\wwwroot\\PublishdotnetAppln"
+            }
+          
         }
     }
     post {
